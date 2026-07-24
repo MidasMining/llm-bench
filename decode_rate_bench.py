@@ -33,7 +33,7 @@ from typing import Any, Dict
 
 import requests
 
-VERSION = "2.0"
+VERSION = "2.1"
 
 SENTENCE = "The quick brown fox jumps over the lazy dog. "  # ~10 tokens
 
@@ -121,6 +121,21 @@ def stream_call(api_url: str, model: str, prompt: str, max_tokens: int, timeout:
     }
 
 
+def detect_engine(api_url: str) -> Dict[str, Any]:
+    """Probe /version on the OpenAI-compatible endpoint. vLLM returns
+    {"version": "<pep440-with-commit>"}. Returned dict is embedded in the
+    result JSON so future comparisons can be scoped to the exact build."""
+    import urllib.request
+
+    base = api_url.rstrip("/").removesuffix("/v1")
+    try:
+        with urllib.request.urlopen(f"{base}/version", timeout=5) as r:
+            body = json.loads(r.read().decode())
+            return {"version": body.get("version"), "detected": True}
+    except Exception as e:
+        return {"version": None, "detected": False, "error": str(e)}
+
+
 def detect_gpu() -> Dict[str, Any]:
     """Detect GPU information using nvidia-smi."""
     try:
@@ -160,9 +175,12 @@ def main():
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     gpu_info = detect_gpu()
+    engine_info = detect_engine(args.api_url)
 
     print(f"=== {args.tag} ===")
     print(f"api={args.api_url} model={args.model}")
+    if engine_info['detected']:
+        print(f"engine={engine_info['version']}")
     if gpu_info['detected']:
         print(f"gpu={gpu_info['name']} ({gpu_info['memory_mb']}MB)")
     print()
@@ -250,6 +268,7 @@ def main():
             "tag": args.tag,
             "model": args.model,
             "api_url": args.api_url,
+            "engine_info": engine_info,
             "gpu_info": gpu_info,
             "config": {
                 "max_tokens": args.max_tokens,

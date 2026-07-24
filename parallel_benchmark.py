@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional
 import statistics
 
-VERSION = "2.0"
+VERSION = "2.1"
 
 # ============================================================================
 # COLORS
@@ -492,6 +492,19 @@ def main():
     print(f"API: {args.api_url}")
     print(f"Max Concurrent: {args.max_concurrent}")
 
+    # Probe /version so the exact engine build is recorded alongside results.
+    # vLLM returns {"version": "<pep440-with-commit>"}; other servers may 404.
+    import urllib.request
+    engine_info = {"version": None, "detected": False}
+    try:
+        base = args.api_url.rstrip("/").removesuffix("/v1")
+        with urllib.request.urlopen(f"{base}/version", timeout=5) as r:
+            body = json.loads(r.read().decode())
+            engine_info = {"version": body.get("version"), "detected": True}
+            print(f"Engine: {engine_info['version']}")
+    except Exception as e:
+        engine_info["error"] = str(e)
+
     # Parse concurrency levels
     concurrency_levels = [int(x) for x in args.concurrency_levels.split(',')]
     concurrency_levels = [c for c in concurrency_levels if c <= args.max_concurrent]
@@ -587,6 +600,7 @@ def main():
         "benchmark": "parallel",
         "model": args.model,
         "api_url": args.api_url,
+        "engine_info": engine_info,
         "timestamp": timestamp,
         "notes": {
             "throughput_metric": "completion_tokens_only",

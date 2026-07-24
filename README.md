@@ -22,6 +22,13 @@ Comprehensive benchmarking suite for evaluating local LLM models on real-world c
 **Software**: vLLM 0.14, SGLang 0.3.2, Python 3.12, CUDA 12.8
 **Date**: February 12-15, 2026
 
+> **Version-capture note (2026-07-24):** rows below list only the *framework*,
+> not the exact engine build — the numbers cannot be re-compared against
+> current vLLM without a rerun. Since 2026-07-24, `decode_rate_bench.py` and
+> `parallel_benchmark.py` probe `/version` on the endpoint and store the
+> result in each JSON's `engine_info` field. New rows land in
+> [Version-Tagged Results](#version-tagged-results-since-2026-07-24) below.
+
 ### Model Rankings
 
 | # | Model | Quant | TP | Quality | Single t/s | Peak t/s | Context | Framework |
@@ -102,6 +109,31 @@ Comprehensive benchmarking suite for evaluating local LLM models on real-world c
 | Qwen3-Coder-Next AWQ | 2 KV heads (max TP=2), needs vLLM 0.15+ |
 | EXAONE-4.0-32B AWQ/GPTQ g128 | Marlin min_thread_k=128 alignment fails at TP>2 (3424%128≠0). Fixed with custom GPTQ g32 |
 | Qwen3-480B-Coder AWQ | 236GB model, 128GB VRAM. At TP=8: 29.5GB/GPU needed vs 14.7GB available. Needs ~500GB VRAM. |
+
+---
+
+## Version-Tagged Results (since 2026-07-24)
+
+Every row here is paired with the exact engine `/version` string captured by
+`decode_rate_bench.py` / `parallel_benchmark.py` at run time. Numbers are
+comparable to each other; the older tables above are not.
+
+### Decode rate (single-stream, prefill-isolated)
+
+| Model | KV cache | Framework | Engine version | ctx | Decode t/s | TTFT (prefill) | Date |
+|---|---|---|---|---|---|---|---|
+| Nemotron-3-Super-120B AWQ | turboquant_3bit_nc | vLLM (fork `mla-sparse-tq-v0.25.1`) | `0.25.2.dev12+g5c51490d1` | 500 | 64.7 | 0.35s | 2026-07-24 |
+| Nemotron-3-Super-120B AWQ | turboquant_3bit_nc | vLLM (fork `mla-sparse-tq-v0.25.1`) | `0.25.2.dev12+g5c51490d1` | 4,000 | 63.4 | 2.23s | 2026-07-24 |
+| Nemotron-3-Super-120B AWQ | turboquant_3bit_nc | vLLM (fork `mla-sparse-tq-v0.25.1`) | `0.25.2.dev12+g5c51490d1` | 14,000 | 60.4 | 7.52s | 2026-07-24 |
+
+### Parallel throughput (concurrency scaling)
+
+| Model | Engine version | Concurrency | Throughput t/s | TTFT | Date |
+|---|---|---|---|---|---|
+| Nemotron-3-Super-120B AWQ | `0.25.2.dev12+g5c51490d1` | 1 | 54.7 | 0.12s | 2026-07-24 |
+| Nemotron-3-Super-120B AWQ | `0.25.2.dev12+g5c51490d1` | 4 | 106.5 | 0.28s | 2026-07-24 |
+| Nemotron-3-Super-120B AWQ | `0.25.2.dev12+g5c51490d1` | **8 (peak)** | **168.3** | 3.42s | 2026-07-24 |
+| Nemotron-3-Super-120B AWQ | `0.25.2.dev12+g5c51490d1` | 16 | 165.1 | 11.07s | 2026-07-24 |
 
 ---
 
