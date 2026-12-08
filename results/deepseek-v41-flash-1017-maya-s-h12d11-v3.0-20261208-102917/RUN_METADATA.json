@@ -1,0 +1,26 @@
+{
+  "bench_version": "3.0",
+  "run_name": "deepseek-v41-flash-1017-maya-s-h12d11",
+  "created_at": "2026-12-08T10:44:48",
+  "model": "deepseek-v4.1-flash",
+  "api_url": "http://127.0.0.1:18080/v1",
+  "hardware": "2x NVIDIA CMP 170HX 64GB (H12D-11, EPYC 7352, 125GB RAM)",
+  "backend": "Project Maya v1.2.8 (maya-ds4, Maya-S IQ2_XXS + DSpark drafter)",
+  "driver": "610.43.03 cmpunlocker arabella build",
+  "host": "H12D-8D",
+  "notes": "First DeepSeek-V4.1-Flash-1017 run in the fleet; Maya expert-tiering engine (VRAM 128GB full, RAM tier); reference: Morrowmake 4x 170HX vLLM DSV4.1-Flash recipe = 297 tok/s 1-user TP4",
+  "command": "run_all.py --run-name deepseek-v41-flash-1017-maya-s-h12d11 --model deepseek-v4.1-flash --api-url http://127.0.0.1:18080/v1 --hardware 2x NVIDIA CMP 170HX 64GB (H12D-11, EPYC 7352, 125GB RAM) --backend Project Maya v1.2.8 (maya-ds4, Maya-S IQ2_XXS + DSpark drafter) --driver 610.43.03 cmpunlocker arabella build --context-size 32000 --parallel-levels 1,2,4,8 --parallel-max-concurrent 8 --continue-on-error --notes First DeepSeek-V4.1-Flash-1017 run in the fleet; Maya expert-tiering engine (VRAM 128GB full, RAM tier); reference: Morrowmake 4x 170HX vLLM DSV4.1-Flash recipe = 297 tok/s 1-user TP4",
+  "tools": {
+    "quality": "compare_models.py",
+    "decode": "decode_rate_bench.py v2.0",
+    "parallel": "parallel_benchmark.py v2.0",
+    "context": "long_context_test.py"
+  },
+  "legs_run": [
+    "quality",
+    "decode",
+    "parallel",
+    "context"
+  ],
+  "legs_skipped": []
+}
