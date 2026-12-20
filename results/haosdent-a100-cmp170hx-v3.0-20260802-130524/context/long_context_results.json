@@ -1,0 +1,60 @@
+{
+  "context_size": 32000,
+  "model": "dsv4-flash-reap-k160",
+  "overall": "PASS",
+  "tests": [
+    {
+      "test": "needle_in_haystack",
+      "context_tokens": 32000,
+      "needle_position": 65057,
+      "expected": "PBJ8KB7F",
+      "response": "PBJ8KB7F",
+      "found": true,
+      "status": "PASS"
+    },
+    {
+      "test": "multi_file_understanding",
+      "context_tokens": 32000,
+      "expected_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "found_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "score": 1.0,
+      "response": "Let's trace the flow step by step:\n\n## 1. Share Submission (thought_pool.py)\n**`StratumServer.handle_submit()`** is called with `(worker_id, job_id, nonce)`.\n\n- Checks if `job_id` matches `self.current_job[\"id\"]` \u2014 if not, returns `{\"error\": \"Stale job\"}`.\n\n## 2. Share Validation (block_manager.py)\n**`BlockManager.validate_share()`** is called with `(job_id, nonce, self.current_job)`.\n\n- **`_build_header()`** constructs the 80-byte block header (version, prev_hash, merkle_root, timestamp, bits, ",
+      "status": "PASS"
+    },
+    {
+      "test": "cross_reference",
+      "context_tokens": 32000,
+      "expected": {
+        "n_multiplier": "2.0",
+        "min_payout": "1.0",
+        "byte_order": "yes",
+        "port": "3333"
+      },
+      "details": {
+        "n_multiplier": "correct",
+        "min_payout": "correct",
+        "byte_order": "correct",
+        "port": "correct"
+      },
+      "score": 1.0,
+      "correct": 4,
+      "total": 4,
+      "response": "1. 2.0\n2. 1.0\n3. yes\n4. 3333",
+      "status": "PASS"
+    }
+  ]
+}

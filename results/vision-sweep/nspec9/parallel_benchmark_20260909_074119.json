@@ -1,0 +1,89 @@
+{
+  "version": "2.1",
+  "benchmark": "parallel",
+  "model": "dsv4-vision-exp",
+  "api_url": "http://localhost:8001/v1",
+  "engine_info": {
+    "version": "0.25.2.dev122+ge59dfbfb9",
+    "detected": true
+  },
+  "timestamp": "20260909_074119",
+  "notes": {
+    "throughput_metric": "completion_tokens_only",
+    "description": "Throughput based on output (completion) tokens / wall time. Prompt tokens excluded. TTFT measured via streaming."
+  },
+  "sequential": {
+    "throughput_toks": 68.26,
+    "avg_latency_s": 5.174,
+    "avg_ttft_s": 0.0,
+    "completion_tokens": 2120,
+    "total_time_s": 31.058
+  },
+  "parallel": [
+    {
+      "concurrency": 1,
+      "throughput_toks": 0.0,
+      "per_request_toks": 0.0,
+      "avg_latency_s": 0,
+      "p50_latency_s": 0,
+      "p95_latency_s": 0,
+      "avg_ttft_s": 0,
+      "p50_ttft_s": 0,
+      "successful": 0,
+      "failed": 1
+    },
+    {
+      "concurrency": 4,
+      "throughput_toks": 0.0,
+      "per_request_toks": 0.0,
+      "avg_latency_s": 0,
+      "p50_latency_s": 0,
+      "p95_latency_s": 0,
+      "avg_ttft_s": 0,
+      "p50_ttft_s": 0,
+      "successful": 0,
+      "failed": 4
+    },
+    {
+      "concurrency": 8,
+      "throughput_toks": 0.0,
+      "per_request_toks": 0.0,
+      "avg_latency_s": 0,
+      "p50_latency_s": 0,
+      "p95_latency_s": 0,
+      "avg_ttft_s": 0,
+      "p50_ttft_s": 0,
+      "successful": 0,
+      "failed": 8
+    },
+    {
+      "concurrency": 16,
+      "throughput_toks": 0.0,
+      "per_request_toks": 0.0,
+      "avg_latency_s": 0,
+      "p50_latency_s": 0,
+      "p95_latency_s": 0,
+      "avg_ttft_s": 0,
+      "p50_ttft_s": 0,
+      "successful": 0,
+      "failed": 16
+    },
+    {
+      "concurrency": 64,
+      "throughput_toks": 0.0,
+      "per_request_toks": 0.0,
+      "avg_latency_s": 0,
+      "p50_latency_s": 0,
+      "p95_latency_s": 0,
+      "avg_ttft_s": 0,
+      "p50_ttft_s": 0,
+      "successful": 0,
+      "failed": 64
+    }
+  ],
+  "peak": {
+    "concurrency": 1,
+    "throughput_toks": 0.0,
+    "speedup_vs_sequential": 0.0
+  }
+}

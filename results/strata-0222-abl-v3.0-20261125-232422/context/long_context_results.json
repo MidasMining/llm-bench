@@ -1,0 +1,60 @@
+{
+  "context_size": 131072,
+  "model": "qwen3.8-flash-next-iq3_xxs-abl",
+  "overall": "PASS",
+  "tests": [
+    {
+      "test": "needle_in_haystack",
+      "context_tokens": 131072,
+      "needle_position": 264058,
+      "expected": "76HMUKGV",
+      "response": "76HMUKGV",
+      "found": true,
+      "status": "PASS"
+    },
+    {
+      "test": "multi_file_understanding",
+      "context_tokens": 131072,
+      "expected_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "found_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "score": 1.0,
+      "response": "Here is the step-by-step flow when a miner submits a share that finds a valid block:\n\n1.  **Share Submission (`thought_pool.py`)**\n    *   `StratumServer.handle_submit()` is called with `worker_id`, `job_id`, and `nonce`.\n    *   It verifies the `job_id` matches `self.current_job[\"id\"]`.\n\n2.  **Share Validation (`thought_pool.py` -> `block_manager.py`)**\n    *   `StratumServer` calls `self.block_manager.validate_share(job_id, nonce, self.current_job)`.\n    *   Inside `BlockManager.validate_share",
+      "status": "PASS"
+    },
+    {
+      "test": "cross_reference",
+      "context_tokens": 131072,
+      "expected": {
+        "n_multiplier": "2.0",
+        "min_payout": "1.0",
+        "byte_order": "yes",
+        "port": "3333"
+      },
+      "details": {
+        "n_multiplier": "correct",
+        "min_payout": "correct",
+        "byte_order": "correct",
+        "port": "correct"
+      },
+      "score": 1.0,
+      "correct": 4,
+      "total": 4,
+      "response": "1. 2.0\n2. 1.0\n3. yes\n4. 3333",
+      "status": "PASS"
+    }
+  ]
+}

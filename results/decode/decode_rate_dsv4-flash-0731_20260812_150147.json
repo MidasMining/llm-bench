@@ -1,0 +1,193 @@
+{
+  "version": "2.1",
+  "benchmark": "decode_rate",
+  "timestamp": "20260812_150147",
+  "tag": "pp4-bar1era",
+  "model": "dsv4-flash-0731",
+  "api_url": "http://localhost:8001/v1",
+  "engine_info": {
+    "version": "0.23.1rc1.dev1807+gf8ea5bb16",
+    "detected": true
+  },
+  "gpu_info": {
+    "name": "NVIDIA Graphics Device",
+    "memory_mb": 65536,
+    "driver": "610.43.03\nNVIDIA Graphics Device",
+    "detected": true
+  },
+  "config": {
+    "max_tokens": 400,
+    "runs_per_target": 3,
+    "targets": [
+      500,
+      2000,
+      4000
+    ],
+    "reasoning_disabled": true
+  },
+  "warmup": {
+    "prompt_tokens": 10,
+    "completion_tokens": 9,
+    "ttft_s": 0.2791,
+    "decode_sec": 0.076
+  },
+  "results": [
+    {
+      "target_tokens": 500,
+      "actual_prompt_tokens": 541,
+      "completion_tokens": 400,
+      "ttft_s": {
+        "mean": 0.3453,
+        "median": 0.3203,
+        "min": 0.2665,
+        "max": 0.4491
+      },
+      "decode_sec": {
+        "mean": 4.9349,
+        "median": 5.0321,
+        "min": 4.7267,
+        "max": 5.046
+      },
+      "decode_rate_toks": {
+        "mean": 80.92,
+        "median": 79.29,
+        "min": 79.07,
+        "max": 84.41
+      },
+      "runs": [
+        {
+          "prompt_tokens": 541,
+          "completion_tokens": 400,
+          "ttft_s": 0.4491,
+          "decode_sec": 5.046,
+          "total_sec": 5.4953,
+          "decode_rate_toks": 79.07
+        },
+        {
+          "prompt_tokens": 541,
+          "completion_tokens": 400,
+          "ttft_s": 0.3203,
+          "decode_sec": 4.7267,
+          "total_sec": 5.0472,
+          "decode_rate_toks": 84.41
+        },
+        {
+          "prompt_tokens": 541,
+          "completion_tokens": 400,
+          "ttft_s": 0.2665,
+          "decode_sec": 5.0321,
+          "total_sec": 5.2988,
+          "decode_rate_toks": 79.29
+        }
+      ]
+    },
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 2041,
+      "completion_tokens": 400,
+      "ttft_s": {
+        "mean": 0.4722,
+        "median": 0.2707,
+        "min": 0.2681,
+        "max": 0.8779
+      },
+      "decode_sec": {
+        "mean": 5.5609,
+        "median": 5.4864,
+        "min": 5.4853,
+        "max": 5.7109
+      },
+      "decode_rate_toks": {
+        "mean": 71.78,
+        "median": 72.72,
+        "min": 69.87,
+        "max": 72.74
+      },
+      "runs": [
+        {
+          "prompt_tokens": 2041,
+          "completion_tokens": 400,
+          "ttft_s": 0.8779,
+          "decode_sec": 5.4864,
+          "total_sec": 6.3645,
+          "decode_rate_toks": 72.72
+        },
+        {
+          "prompt_tokens": 2041,
+          "completion_tokens": 400,
+          "ttft_s": 0.2707,
+          "decode_sec": 5.7109,
+          "total_sec": 5.9817,
+          "decode_rate_toks": 69.87
+        },
+        {
+          "prompt_tokens": 2041,
+          "completion_tokens": 400,
+          "ttft_s": 0.2681,
+          "decode_sec": 5.4853,
+          "total_sec": 5.7535,
+          "decode_rate_toks": 72.74
+        }
+      ]
+    },
+    {
+      "target_tokens": 4000,
+      "actual_prompt_tokens": 4041,
+      "completion_tokens": 400,
+      "ttft_s": {
+        "mean": 0.7375,
+        "median": 0.3174,
+        "min": 0.305,
+        "max": 1.5902
+      },
+      "decode_sec": {
+        "mean": 5.8852,
+        "median": 5.9498,
+        "min": 5.6624,
+        "max": 6.0433
+      },
+      "decode_rate_toks": {
+        "mean": 67.85,
+        "median": 67.06,
+        "min": 66.02,
+        "max": 70.46
+      },
+      "runs": [
+        {
+          "prompt_tokens": 4041,
+          "completion_tokens": 400,
+          "ttft_s": 1.5902,
+          "decode_sec": 5.9498,
+          "total_sec": 7.5402,
+          "decode_rate_toks": 67.06
+        },
+        {
+          "prompt_tokens": 4041,
+          "completion_tokens": 400,
+          "ttft_s": 0.3174,
+          "decode_sec": 6.0433,
+          "total_sec": 6.3608,
+          "decode_rate_toks": 66.02
+        },
+        {
+          "prompt_tokens": 4041,
+          "completion_tokens": 400,
+          "ttft_s": 0.305,
+          "decode_sec": 5.6624,
+          "total_sec": 5.9676,
+          "decode_rate_toks": 70.46
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "median_decode_rate_toks": 73.02,
+    "prefill_scaling": {
+      "min_context": 500,
+      "max_context": 4000,
+      "ttft_at_min_s": 0.3203,
+      "ttft_at_max_s": 0.3174
+    },
+    "decode_stable": false
+  }
+}

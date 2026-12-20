@@ -1,0 +1,113 @@
+{
+  "version": "2.1",
+  "benchmark": "parallel",
+  "model": "deepseek-v4.1-flash",
+  "api_url": "http://127.0.0.1:18401/v1",
+  "engine_info": {
+    "version": "0.34.1rc1.dev337+g87d2ad0e7",
+    "detected": true
+  },
+  "timestamp": "20261219_140557",
+  "notes": {
+    "throughput_metric": "completion_tokens_only",
+    "description": "Throughput based on output (completion) tokens / wall time. Prompt tokens excluded. TTFT measured via streaming."
+  },
+  "sequential": {
+    "throughput_toks": 71.28,
+    "avg_latency_s": 5.728,
+    "avg_ttft_s": 0.0,
+    "completion_tokens": 2450,
+    "total_time_s": 34.371
+  },
+  "parallel": [
+    {
+      "concurrency": 1,
+      "throughput_toks": 35.9,
+      "per_request_toks": 35.9,
+      "avg_latency_s": 0.501,
+      "p50_latency_s": 0.501,
+      "p95_latency_s": 0.501,
+      "avg_ttft_s": 0.1873,
+      "p50_ttft_s": 0.1873,
+      "successful": 1,
+      "failed": 0
+    },
+    {
+      "concurrency": 2,
+      "throughput_toks": 64.41,
+      "per_request_toks": 32.21,
+      "avg_latency_s": 1.458,
+      "p50_latency_s": 1.458,
+      "p95_latency_s": 2.235,
+      "avg_ttft_s": 0.3213,
+      "p50_ttft_s": 0.3213,
+      "successful": 2,
+      "failed": 0
+    },
+    {
+      "concurrency": 4,
+      "throughput_toks": 96.4,
+      "per_request_toks": 24.1,
+      "avg_latency_s": 8.032,
+      "p50_latency_s": 8.024,
+      "p95_latency_s": 14.77,
+      "avg_ttft_s": 0.7644,
+      "p50_ttft_s": 0.7644,
+      "successful": 4,
+      "failed": 0
+    },
+    {
+      "concurrency": 8,
+      "throughput_toks": 115.23,
+      "per_request_toks": 14.4,
+      "avg_latency_s": 12.694,
+      "p50_latency_s": 12.716,
+      "p95_latency_s": 22.527,
+      "avg_ttft_s": 1.1527,
+      "p50_ttft_s": 1.1528,
+      "successful": 8,
+      "failed": 0
+    },
+    {
+      "concurrency": 16,
+      "throughput_toks": 150.74,
+      "per_request_toks": 9.42,
+      "avg_latency_s": 26.118,
+      "p50_latency_s": 33.152,
+      "p95_latency_s": 41.94,
+      "avg_ttft_s": 1.9168,
+      "p50_ttft_s": 2.0288,
+      "successful": 16,
+      "failed": 0
+    },
+    {
+      "concurrency": 32,
+      "throughput_toks": 205.27,
+      "per_request_toks": 6.41,
+      "avg_latency_s": 36.137,
+      "p50_latency_s": 44.9,
+      "p95_latency_s": 60.096,
+      "avg_ttft_s": 3.2126,
+      "p50_ttft_s": 3.3085,
+      "successful": 32,
+      "failed": 0
+    },
+    {
+      "concurrency": 64,
+      "throughput_toks": 224.18,
+      "per_request_toks": 3.5,
+      "avg_latency_s": 72.849,
+      "p50_latency_s": 91.208,
+      "p95_latency_s": 114.755,
+      "avg_ttft_s": 4.8603,
+      "p50_ttft_s": 4.4102,
+      "successful": 64,
+      "failed": 0
+    }
+  ],
+  "peak": {
+    "concurrency": 64,
+    "throughput_toks": 224.18,
+    "speedup_vs_sequential": 3.14
+  }
+}

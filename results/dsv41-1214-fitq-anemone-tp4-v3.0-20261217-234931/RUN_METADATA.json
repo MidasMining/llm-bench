@@ -1,0 +1,27 @@
+{
+  "bench_version": "3.0",
+  "run_name": "dsv41-1214-fitq-anemone-tp4",
+  "created_at": "2026-12-17T23:52:01",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "api_url": "http://127.0.0.1:18401/v1",
+  "hardware": "4x NVIDIA CMP 170HX 64GB (EPYC 7532, PCIe Gen2 x16)",
+  "backend": "Anemone v0.0.14-beta TP4_FITQ (CUDA 13.3/GCC 13.3 native build, 3.0bpw fitq-hybrid map)",
+  "driver": "610.43.03",
+  "host": "170hx-bench-host",
+  "notes": "loopback via SSH tunnel + auth-inject proxy; Engram 195.32GiB fully in RAM; 1 session slot of 1048576 tokens; single seat",
+  "command": "run_all.py --run-name dsv41-1214-fitq-anemone-tp4 --model DeepSeek-V4.1-Flash-1214 --api-url http://127.0.0.1:18401/v1 --hardware 4x NVIDIA CMP 170HX 64GB (EPYC 7532, PCIe Gen2 x16) --backend Anemone v0.0.14-beta TP4_FITQ (CUDA 13.3/GCC 13.3 native build, 3.0bpw fitq-hybrid map) --driver 610.43.03 --notes loopback via SSH tunnel + auth-inject proxy; Engram 195.32GiB fully in RAM; 1 session slot of 1048576 tokens; single seat --continue-on-error --report",
+  "tools": {
+    "quality": "compare_models.py",
+    "decode": "decode_rate_bench.py v2.0",
+    "parallel": "parallel_benchmark.py v2.0",
+    "context": "long_context_test.py"
+  },
+  "legs_run": [
+    "quality",
+    "parallel"
+  ],
+  "legs_skipped": [
+    "decode (failed)",
+    "context (failed)"
+  ]
+}

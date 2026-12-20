@@ -1,0 +1,60 @@
+{
+  "context_size": 1000000,
+  "model": "deepseek-v4.1-flash",
+  "overall": "PASS",
+  "tests": [
+    {
+      "test": "needle_in_haystack",
+      "context_tokens": 1000000,
+      "needle_position": 2008807,
+      "expected": "P41MX04X",
+      "response": "P41MX04X",
+      "found": true,
+      "status": "PASS"
+    },
+    {
+      "test": "multi_file_understanding",
+      "context_tokens": 1000000,
+      "expected_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "found_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "score": 1.0,
+      "response": "# Trace: Share Submission \u2192 Block Found \u2192 Payout Queuing\n\n**1. Share submission arrives** \u2014 `StratumServer.handle_submit(worker_id, job_id, nonce)` in `thought_pool.py`\n- Checks `self.current_job` exists and `job_id` matches; otherwise returns `{\"error\": \"Stale job\"}`.\n\n**2. Share validation** \u2014 calls `BlockManager.validate_share(job_id, nonce, self.current_job)` in `block_manager.py`\n- `_build_header(job, nonce)` constructs the 80-byte header: version (LE), prev_hash (reversed), merkle_root (re",
+      "status": "PASS"
+    },
+    {
+      "test": "cross_reference",
+      "context_tokens": 1000000,
+      "expected": {
+        "n_multiplier": "2.0",
+        "min_payout": "1.0",
+        "byte_order": "yes",
+        "port": "3333"
+      },
+      "details": {
+        "n_multiplier": "correct",
+        "min_payout": "correct",
+        "byte_order": "correct",
+        "port": "correct"
+      },
+      "score": 1.0,
+      "correct": 4,
+      "total": 4,
+      "response": "1. 2.0\n2. 1.0\n3. yes\n4. 3333",
+      "status": "PASS"
+    }
+  ]
+}

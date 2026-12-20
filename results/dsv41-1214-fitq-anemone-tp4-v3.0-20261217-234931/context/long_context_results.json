@@ -1,0 +1,53 @@
+{
+  "context_size": 32000,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "overall": "FAIL",
+  "tests": [
+    {
+      "test": "needle_in_haystack",
+      "context_tokens": 32000,
+      "needle_position": 63855,
+      "expected": "ETPG4IIK",
+      "response": "ERROR: 400 - {\"error\":{\"message\":\"this member is not supported by this server\",\"type\":\"invalid_request_error\",\"param\":\"chat_template_kwargs\",\"code\":null}}\n",
+      "found": false,
+      "status": "FAIL"
+    },
+    {
+      "test": "multi_file_understanding",
+      "context_tokens": 32000,
+      "expected_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "found_concepts": [],
+      "score": 0.0,
+      "response": "ERROR: 400 - {\"error\":{\"message\":\"this member is not supported by this server\",\"type\":\"invalid_request_error\",\"param\":\"chat_template_kwargs\",\"code\":null}}\n",
+      "status": "FAIL"
+    },
+    {
+      "test": "cross_reference",
+      "context_tokens": 32000,
+      "expected": {
+        "n_multiplier": "2.0",
+        "min_payout": "1.0",
+        "byte_order": "yes",
+        "port": "3333"
+      },
+      "details": {
+        "n_multiplier": "incorrect",
+        "min_payout": "incorrect",
+        "byte_order": "incorrect",
+        "port": "incorrect"
+      },
+      "score": 0.0,
+      "correct": 0,
+      "total": 4,
+      "response": "ERROR: 400 - {\"error\":{\"message\":\"this member is not supported by this server\",\"type\":\"invalid_request_error\",\"param\":\"chat_template_kwargs\",\"code\":null}}\n",
+      "status": "FAIL"
+    }
+  ]
+}

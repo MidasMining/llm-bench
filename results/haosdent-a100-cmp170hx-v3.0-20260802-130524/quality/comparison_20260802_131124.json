@@ -1,0 +1,97 @@
+[
+  {
+    "name": "dsv4-flash-reap-k160",
+    "api_url": "http://localhost:8001/v1",
+    "timestamp": "2026-08-02T13:05:24.584751",
+    "gpu_info": {
+      "name": "NVIDIA Graphics Device",
+      "memory_mb": 65536,
+      "driver": "610.43.03\nNVIDIA Graphics Device",
+      "detected": true
+    },
+    "server_config": {},
+    "sequential": {
+      "tests": [
+        {
+          "name": "ZMQ Listener Bug",
+          "passed": true,
+          "score": 2,
+          "max_score": 2,
+          "details": {
+            "socket creation in main thread": "PASS",
+            "zmq context not thread safe this way": "PASS"
+          },
+          "tokens_used": 1402,
+          "time_seconds": 19.403486728668213,
+          "ttft_seconds": 0.6991
+        },
+        {
+          "name": "PPLNS Mining Pool Bugs",
+          "passed": true,
+          "score": 3,
+          "max_score": 3,
+          "details": {
+            "hardcoded share_window ignores config": "PASS",
+            "window_size calculated but not used": "PASS",
+            "config key mismatch": "PASS"
+          },
+          "tokens_used": 3813,
+          "time_seconds": 66.87424373626709,
+          "ttft_seconds": 1.1791
+        },
+        {
+          "name": "Payment System Bugs",
+          "passed": true,
+          "score": 4,
+          "max_score": 4,
+          "details": {
+            "race condition": "PASS",
+            "sql injection": "PASS",
+            "float precision": "PASS",
+            "atomicity": "PASS"
+          },
+          "tokens_used": 3647,
+          "time_seconds": 64.02357244491577,
+          "ttft_seconds": 1.1285
+        },
+        {
+          "name": "Stratum Protocol Bugs",
+          "passed": true,
+          "score": 5,
+          "max_score": 5,
+          "details": {
+            "byte order / endianness": "PASS",
+            "logging before submit / info leak": "PASS",
+            "race condition / stale": "PASS",
+            "memory leak / pruning": "PASS",
+            "input validation / hex": "PASS"
+          },
+          "tokens_used": 4136,
+          "time_seconds": 60.60361957550049,
+          "ttft_seconds": 1.8266
+        },
+        {
+          "name": "HiveOS Wrapper Creation",
+          "passed": false,
+          "score": 5,
+          "max_score": 8,
+          "details": {
+            "uses heredocs": "PASS",
+            "h-manifest with CUSTOM_NAME": "PASS",
+            "uses CUSTOM_* variables": "PASS",
+            "creates h-config.sh": "FAIL",
+            "creates h-run.sh with exec": "FAIL",
+            "creates h-stats.sh with JSON": "FAIL",
+            "correct directory structure": "PASS",
+            "api port configured": "PASS"
+          },
+          "tokens_used": 6505,
+          "time_seconds": 148.16764879226685,
+          "ttft_seconds": 0.4929
+        }
+      ],
+      "throughput": 54.314925616864166,
+      "avg_ttft_seconds": 1.0652
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "bench_version": "3.0",
+  "run_name": "dsv41-1214-orig-domrockt-tp4-64gb",
+  "created_at": "2026-12-18T19:39:06",
+  "model": "deepseek-v4.1-flash",
+  "api_url": "http://127.0.0.1:18401/v1",
+  "hardware": "4x NVIDIA CMP 170HX 64GB (EPYC 7532, PCIe Gen2 x16)",
+  "backend": "domrockt/dsv41-sm80-hostkv 81c22b9 on canoziia vllm-sm80 (vLLM 0.35-era, official MXFP4/FP8 weights, --cpu-offload-gb=16, HOST_KV=1, RESIDENT_TOKENS=672000)",
+  "driver": "610.43.03",
+  "host": "170hx-bench-host",
+  "notes": "ladder rung A: original weights, offload-collapsed speed by design; chat_template_kwargs thinking-off patch",
+  "command": "run_all.py --run-name dsv41-1214-orig-domrockt-tp4-64gb --model deepseek-v4.1-flash --api-url http://127.0.0.1:18401/v1 --hardware 4x NVIDIA CMP 170HX 64GB (EPYC 7532, PCIe Gen2 x16) --backend domrockt/dsv41-sm80-hostkv 81c22b9 on canoziia vllm-sm80 (vLLM 0.35-era, official MXFP4/FP8 weights, --cpu-offload-gb=16, HOST_KV=1, RESIDENT_TOKENS=672000) --driver 610.43.03 --notes ladder rung A: original weights, offload-collapsed speed by design; chat_template_kwargs thinking-off patch --continue-on-error --report",
+  "tools": {
+    "quality": "compare_models.py",
+    "decode": "decode_rate_bench.py v2.0",
+    "parallel": "parallel_benchmark.py v2.0",
+    "context": "long_context_test.py"
+  },
+  "legs_run": [
+    "quality",
+    "decode",
+    "parallel",
+    "context"
+  ],
+  "legs_skipped": []
+}

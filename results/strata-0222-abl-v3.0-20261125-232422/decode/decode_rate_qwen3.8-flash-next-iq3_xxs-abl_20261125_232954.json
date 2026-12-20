@@ -1,0 +1,244 @@
+{
+  "version": "2.1",
+  "benchmark": "decode_rate",
+  "timestamp": "20261125_232954",
+  "tag": "bench",
+  "model": "qwen3.8-flash-next-iq3_xxs-abl",
+  "api_url": "http://127.0.0.1:8400/v1",
+  "engine_info": {
+    "version": null,
+    "detected": false,
+    "error": "HTTP Error 404: Not Found"
+  },
+  "gpu_info": {
+    "name": "Tesla PG503-216",
+    "memory_mb": 32768,
+    "driver": "580.178.04",
+    "detected": true
+  },
+  "config": {
+    "max_tokens": 500,
+    "runs_per_target": 3,
+    "targets": [
+      500,
+      2000,
+      4000,
+      6000
+    ],
+    "reasoning_disabled": true
+  },
+  "warmup": {
+    "prompt_tokens": 18,
+    "completion_tokens": 9,
+    "ttft_s": 0.3537,
+    "decode_sec": 0.001
+  },
+  "results": [
+    {
+      "target_tokens": 500,
+      "actual_prompt_tokens": 554,
+      "completion_tokens": 500,
+      "ttft_s": {
+        "mean": 6.4246,
+        "median": 6.0182,
+        "min": 6.0062,
+        "max": 7.2494
+      },
+      "decode_sec": {
+        "mean": 0.0077,
+        "median": 0.0087,
+        "min": 0.0056,
+        "max": 0.0087
+      },
+      "decode_rate_toks": {
+        "mean": 68086.37,
+        "median": 57622.31,
+        "min": 57574.76,
+        "max": 89062.03
+      },
+      "runs": [
+        {
+          "prompt_tokens": 554,
+          "completion_tokens": 500,
+          "ttft_s": 7.2494,
+          "decode_sec": 0.0056,
+          "total_sec": 7.2551,
+          "decode_rate_toks": 89062.03
+        },
+        {
+          "prompt_tokens": 554,
+          "completion_tokens": 500,
+          "ttft_s": 6.0062,
+          "decode_sec": 0.0087,
+          "total_sec": 6.0151,
+          "decode_rate_toks": 57622.31
+        },
+        {
+          "prompt_tokens": 554,
+          "completion_tokens": 500,
+          "ttft_s": 6.0182,
+          "decode_sec": 0.0087,
+          "total_sec": 6.027,
+          "decode_rate_toks": 57574.76
+        }
+      ]
+    },
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 2054,
+      "completion_tokens": 500,
+      "ttft_s": {
+        "mean": 6.5572,
+        "median": 6.3005,
+        "min": 5.8529,
+        "max": 7.5182
+      },
+      "decode_sec": {
+        "mean": 0.0066,
+        "median": 0.0058,
+        "min": 0.0056,
+        "max": 0.0084
+      },
+      "decode_rate_toks": {
+        "mean": 78732.21,
+        "median": 86761.92,
+        "min": 59723.71,
+        "max": 89711.0
+      },
+      "runs": [
+        {
+          "prompt_tokens": 2054,
+          "completion_tokens": 500,
+          "ttft_s": 7.5182,
+          "decode_sec": 0.0056,
+          "total_sec": 7.5239,
+          "decode_rate_toks": 89711.0
+        },
+        {
+          "prompt_tokens": 2054,
+          "completion_tokens": 500,
+          "ttft_s": 6.3005,
+          "decode_sec": 0.0058,
+          "total_sec": 6.3064,
+          "decode_rate_toks": 86761.92
+        },
+        {
+          "prompt_tokens": 2054,
+          "completion_tokens": 500,
+          "ttft_s": 5.8529,
+          "decode_sec": 0.0084,
+          "total_sec": 5.8614,
+          "decode_rate_toks": 59723.71
+        }
+      ]
+    },
+    {
+      "target_tokens": 4000,
+      "actual_prompt_tokens": 4054,
+      "completion_tokens": 500,
+      "ttft_s": {
+        "mean": 7.7108,
+        "median": 7.223,
+        "min": 7.0391,
+        "max": 8.8704
+      },
+      "decode_sec": {
+        "mean": 0.0074,
+        "median": 0.0083,
+        "min": 0.0055,
+        "max": 0.0084
+      },
+      "decode_rate_toks": {
+        "mean": 69922.98,
+        "median": 60348.83,
+        "min": 59245.27,
+        "max": 90174.83
+      },
+      "runs": [
+        {
+          "prompt_tokens": 4054,
+          "completion_tokens": 500,
+          "ttft_s": 8.8704,
+          "decode_sec": 0.0084,
+          "total_sec": 8.8791,
+          "decode_rate_toks": 59245.27
+        },
+        {
+          "prompt_tokens": 4054,
+          "completion_tokens": 500,
+          "ttft_s": 7.223,
+          "decode_sec": 0.0055,
+          "total_sec": 7.2286,
+          "decode_rate_toks": 90174.83
+        },
+        {
+          "prompt_tokens": 4054,
+          "completion_tokens": 500,
+          "ttft_s": 7.0391,
+          "decode_sec": 0.0083,
+          "total_sec": 7.0474,
+          "decode_rate_toks": 60348.83
+        }
+      ]
+    },
+    {
+      "target_tokens": 6000,
+      "actual_prompt_tokens": 6054,
+      "completion_tokens": 500,
+      "ttft_s": {
+        "mean": 7.2507,
+        "median": 5.9556,
+        "min": 5.719,
+        "max": 10.0775
+      },
+      "decode_sec": {
+        "mean": 0.0062,
+        "median": 0.0056,
+        "min": 0.0046,
+        "max": 0.0085
+      },
+      "decode_rate_toks": {
+        "mean": 85726.79,
+        "median": 89454.11,
+        "min": 58695.32,
+        "max": 109030.93
+      },
+      "runs": [
+        {
+          "prompt_tokens": 6054,
+          "completion_tokens": 500,
+          "ttft_s": 10.0775,
+          "decode_sec": 0.0046,
+          "total_sec": 10.0822,
+          "decode_rate_toks": 109030.93
+        },
+        {
+          "prompt_tokens": 6054,
+          "completion_tokens": 500,
+          "ttft_s": 5.9556,
+          "decode_sec": 0.0085,
+          "total_sec": 5.9642,
+          "decode_rate_toks": 58695.32
+        },
+        {
+          "prompt_tokens": 6054,
+          "completion_tokens": 500,
+          "ttft_s": 5.719,
+          "decode_sec": 0.0056,
+          "total_sec": 5.7247,
+          "decode_rate_toks": 89454.11
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "median_decode_rate_toks": 73546.79,
+    "prefill_scaling": {
+      "min_context": 500,
+      "max_context": 6000,
+      "ttft_at_min_s": 6.0182,
+      "ttft_at_max_s": 5.9556
+    },
+    "decode_stable": false
+  }
+}

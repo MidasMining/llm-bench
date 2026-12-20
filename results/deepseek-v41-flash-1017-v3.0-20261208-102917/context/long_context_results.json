@@ -1,0 +1,60 @@
+{
+  "context_size": 32000,
+  "model": "deepseek-v4.1-flash",
+  "overall": "PASS",
+  "tests": [
+    {
+      "test": "needle_in_haystack",
+      "context_tokens": 32000,
+      "needle_position": 64688,
+      "expected": "GAMZIUN4",
+      "response": "GAMZIUN4",
+      "found": true,
+      "status": "PASS"
+    },
+    {
+      "test": "multi_file_understanding",
+      "context_tokens": 32000,
+      "expected_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "found_concepts": [
+        "handle_submit",
+        "validate_share",
+        "submit_block",
+        "process_block",
+        "pplns",
+        "payout"
+      ],
+      "score": 1.0,
+      "response": "# Share-to-Payout Flow Trace\n\nWhen a miner submits a share that turns out to be a valid block, the flow proceeds as follows:\n\n## 1. Share Submission Entry Point\n**File:** `thought_pool.py` \u2014 `StratumServer.handle_submit(worker_id, job_id, nonce)`\n\n- Checks that `job_id` matches `self.current_job[\"id\"]`; if not, returns `{\"error\": \"Stale job\"}`.\n- Calls `self.block_manager.validate_share(job_id, nonce, self.current_job)`.\n\n## 2. Share/Block Validation\n**File:** `block_manager.py` \u2014 `BlockManager.",
+      "status": "PASS"
+    },
+    {
+      "test": "cross_reference",
+      "context_tokens": 32000,
+      "expected": {
+        "n_multiplier": "2.0",
+        "min_payout": "1.0",
+        "byte_order": "yes",
+        "port": "3333"
+      },
+      "details": {
+        "n_multiplier": "correct",
+        "min_payout": "correct",
+        "byte_order": "correct",
+        "port": "correct"
+      },
+      "score": 1.0,
+      "correct": 4,
+      "total": 4,
+      "response": "1. 2.0\n2. 1.0\n3. yes\n4. 3333",
+      "status": "PASS"
+    }
+  ]
+}

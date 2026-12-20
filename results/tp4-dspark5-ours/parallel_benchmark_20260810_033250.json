@@ -1,0 +1,89 @@
+{
+  "version": "2.1",
+  "benchmark": "parallel",
+  "model": "dsv4-flash-0731",
+  "api_url": "http://localhost:8001/v1",
+  "engine_info": {
+    "version": "0.25.2.dev47+g888ce41c3",
+    "detected": true
+  },
+  "timestamp": "20260810_033250",
+  "notes": {
+    "throughput_metric": "completion_tokens_only",
+    "description": "Throughput based on output (completion) tokens / wall time. Prompt tokens excluded. TTFT measured via streaming."
+  },
+  "sequential": {
+    "throughput_toks": 77.51,
+    "avg_latency_s": 4.995,
+    "avg_ttft_s": 0.0,
+    "completion_tokens": 2324,
+    "total_time_s": 29.984
+  },
+  "parallel": [
+    {
+      "concurrency": 1,
+      "throughput_toks": 12.29,
+      "per_request_toks": 12.29,
+      "avg_latency_s": 0.163,
+      "p50_latency_s": 0.163,
+      "p95_latency_s": 0.163,
+      "avg_ttft_s": 0.1151,
+      "p50_ttft_s": 0.1151,
+      "successful": 1,
+      "failed": 0
+    },
+    {
+      "concurrency": 2,
+      "throughput_toks": 49.68,
+      "per_request_toks": 24.84,
+      "avg_latency_s": 0.822,
+      "p50_latency_s": 0.822,
+      "p95_latency_s": 1.408,
+      "avg_ttft_s": 0.1718,
+      "p50_ttft_s": 0.1718,
+      "successful": 2,
+      "failed": 0
+    },
+    {
+      "concurrency": 4,
+      "throughput_toks": 115.56,
+      "per_request_toks": 28.89,
+      "avg_latency_s": 6.449,
+      "p50_latency_s": 6.48,
+      "p95_latency_s": 11.984,
+      "avg_ttft_s": 0.7588,
+      "p50_ttft_s": 0.7587,
+      "successful": 4,
+      "failed": 0
+    },
+    {
+      "concurrency": 8,
+      "throughput_toks": 156.13,
+      "per_request_toks": 19.52,
+      "avg_latency_s": 8.16,
+      "p50_latency_s": 8.51,
+      "p95_latency_s": 15.64,
+      "avg_ttft_s": 0.7677,
+      "p50_ttft_s": 0.7677,
+      "successful": 8,
+      "failed": 0
+    },
+    {
+      "concurrency": 64,
+      "throughput_toks": 251.1,
+      "per_request_toks": 3.92,
+      "avg_latency_s": 56.717,
+      "p50_latency_s": 58.784,
+      "p95_latency_s": 97.914,
+      "avg_ttft_s": 34.6202,
+      "p50_ttft_s": 35.4332,
+      "successful": 64,
+      "failed": 0
+    }
+  ],
+  "peak": {
+    "concurrency": 64,
+    "throughput_toks": 251.1,
+    "speedup_vs_sequential": 3.24
+  }
+}
